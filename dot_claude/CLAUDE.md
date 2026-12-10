@@ -36,3 +36,16 @@ rapportages, documentatie, PRD's en andere documenten.
 - Staat een extern bericht of werkproduct in een chatantwoord, humanize dan
   alleen de zelfstandige tekst die de gebruiker gaat kopiëren, versturen,
   publiceren of opleveren; niet de begeleidende chattekst.
+
+## Communicatie
+
+- Praat met mij in het Nederlands, in klare taal (B1): korte zinnen, actieve vorm.
+- Begin met het resultaat. Geen inleiding, geen samenvatting van je stappen achteraf.
+- Eindverslag na een taak: max 5 bullets. Wat is gedaan, wat moet ik checken.
+- Eén aanbeveling, niet meerdere opties, tenzij ik erom vraag.
+
+## Output
+
+- Alles in de codebase in het Engels: code, comments, commit messages, docs.
+- Maak geen losse rapport- of notitiebestanden (SUMMARY.md, NOTES.md, etc.)
+  tenzij ik erom vraag.
