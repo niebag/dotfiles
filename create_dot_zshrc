@@ -4,4 +4,6 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
+# Homebrew is shared between macOS users; skip the completion-dir ownership check.
+ZSH_DISABLE_COMPFIX=true
 source $ZSH/oh-my-zsh.sh
