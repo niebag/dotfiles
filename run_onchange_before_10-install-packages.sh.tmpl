@@ -8,7 +8,20 @@ set -eu
 
 command -v brew >/dev/null 2>&1 || { echo "brew not found; skipping packages" >&2; exit 0; }
 
-brew bundle install --file=/dev/stdin <<'EOF'
+brewfile=$(cat <<'EOF'
 {{ include "dot_Brewfile" }}
 EOF
+)
+
+# Homebrew is shared between macOS users. When another user owns the prefix,
+# this user cannot install or upgrade, so only report what is missing.
+prefix=$(brew --prefix)
+if [ ! -w "$prefix" ]; then
+  if ! printf '%s\n' "$brewfile" | HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --verbose --file=/dev/stdin >&2; then
+    echo "warning: $prefix is owned by $(stat -f %Su "$prefix"); install or upgrade the packages above as that user" >&2
+  fi
+  exit 0
+fi
+
+printf '%s\n' "$brewfile" | brew bundle install --file=/dev/stdin
 {{- end }}
