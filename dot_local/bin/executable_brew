@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# Homebrew is shared between macOS users, but only the owner of its prefix can
+# change it. Run commands that change it as that owner; run the rest directly.
+set -eu
+
+for prefix in /opt/homebrew /usr/local; do
+  [ -x "$prefix/bin/brew" ] && break
+done
+brew="$prefix/bin/brew"
+[ -x "$brew" ] || { echo "Homebrew not found" >&2; exit 127; }
+
+[ -w "$prefix" ] && exec "$brew" "$@"
+
+case "${1:-}" in
+  autoremove | cleanup | install | link | pin | postinstall | reinstall | remove | rm | \
+    tap | trust | uninstall | unlink | unpin | untap | untrust | update | upgrade)
+    owner=$(stat -f %Su "$prefix")
+    echo "Running brew as $owner; sudo asks for your own password" >&2
+    # The owner may not be able to read the current directory.
+    cd /
+    exec sudo -H -u "$owner" "$brew" "$@"
+    ;;
+esac
+
+exec "$brew" "$@"

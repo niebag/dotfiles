@@ -13,13 +13,17 @@ brewfile=$(cat <<'EOF'
 EOF
 )
 
-# Homebrew is shared between macOS users. When another user owns the prefix,
-# this user cannot install or upgrade, so only report what is missing.
+# Homebrew is shared between macOS users, but only the owner of the prefix can
+# change it. Other users run brew as that owner, with their own sudo password.
 prefix=$(brew --prefix)
 if [ ! -w "$prefix" ]; then
-  if ! printf '%s\n' "$brewfile" | HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --verbose --file=/dev/stdin >&2; then
-    echo "warning: $prefix is owned by $(stat -f %Su "$prefix"); install or upgrade the packages above as that user" >&2
-  fi
+  owner=$(stat -f %Su "$prefix")
+  echo "Running brew as $owner; sudo asks for your own password" >&2
+  # The owner may not be able to read the current directory.
+  cd /
+  printf '%s\n' "$brewfile" |
+    sudo -H -u "$owner" "$prefix/bin/brew" bundle install --file=/dev/stdin ||
+    echo "warning: brew bundle failed as $owner; continuing without it" >&2
   exit 0
 fi
 
