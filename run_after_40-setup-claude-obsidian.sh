@@ -4,6 +4,9 @@
 # a folder that already has content.
 set -eu
 
+# A fresh install is not on PATH until the next shell.
+PATH="$HOME/.local/bin:$PATH"
+
 VAULT="$HOME/Obsidian/LLM-Wiki"
 
 mkdir -p "$VAULT"
