@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Preserve unmanaged settings and enforce the managed ones.
+
+# Never overwrite settings if jq is unavailable.
+if ! command -v jq >/dev/null 2>&1; then
+  cat
+  exit 0
+fi
+
+# Slurp, so a missing settings file counts as an empty object.
+jq -s --arg vault "$HOME/Obsidian/LLM-Wiki" '(.[0] // {})
+  | .env.CLAUDE_OBSIDIAN_VAULT = $vault'

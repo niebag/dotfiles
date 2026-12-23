@@ -5,7 +5,7 @@
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$(find "$HOME/projects" -mindepth 2 -maxdepth 2 -type d -name .git -prune -print | sed 's#/.git$##' | fzf)
+    selected=$(find "$HOME/Projects" -mindepth 2 -maxdepth 2 -type d -name .git -prune -print | sed 's#/.git$##' | fzf)
 fi
 
 if [[ -z $selected ]]; then
