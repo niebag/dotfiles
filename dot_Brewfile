@@ -17,4 +17,5 @@ brew "mole" # Mac cleanup tool
 brew "tmux" # Terminal multiplexer
 
 # Apps
+cask "ghostty" # Terminal
 cask "orbstack" # Containers and Linux VMs
