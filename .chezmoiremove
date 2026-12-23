@@ -1,2 +1,24 @@
+# Files these dotfiles used to manage. chezmoi apply deletes them.
 .agents/skills/humanize
+.agents/skills/ingest
+.agents/skills/lint
 .agents/skills/llm-wiki
+.agents/skills/query
+.claude/skills/humanize
+.claude/skills/ingest
+.claude/skills/lint
+.claude/skills/query
+.claude/statusline-command.sh
+.codex/AGENTS.md
+.codex/config.toml
+.config/ghostty/themes/catppuccin-mocha.conf
+.config/herdr/config.toml
+.local/scripts/herdr-llm-wiki
+.local/scripts/herdr-llm-wikis
+.local/scripts/herdr-workspacer
+.local/scripts/tmux-llm-wiki
+.local/scripts/tmux-llm-wikis
+.pi/agent/AGENTS.md
+.pi/agent/settings.json
+Library/Application Support/com.mitchellh.ghostty/config.ghostty
+Library/Application Support/com.mitchellh.ghostty/themes/catppuccin-mocha.conf
